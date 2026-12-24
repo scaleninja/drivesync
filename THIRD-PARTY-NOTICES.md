@@ -18,7 +18,6 @@ A crate that applies to only some of them is still listed; the set is the union.
 
 | Crate | Version | Licence |
 | --- | --- | --- |
-| ahash | 0.8.12 | MIT OR Apache-2.0 |
 | aho-corasick | 1.1.5 | Unlicense OR MIT |
 | anstream | 1.0.0 | MIT OR Apache-2.0 |
 | anstyle | 1.0.14 | MIT OR Apache-2.0 |
@@ -57,7 +56,8 @@ A crate that applies to only some of them is still listed; the set is the union.
 | filetime | 0.2.29 | MIT/Apache-2.0 |
 | find-msvc-tools | 0.1.12 | MIT OR Apache-2.0 |
 | fnv | 1.0.7 | Apache-2.0 / MIT |
-| form_urlencoded | 1.2.2 | MIT OR Apache-2.0 |
+| foldhash | 0.2.0 | Zlib |
+| form_urlencoded | 1.2.3 | MIT OR Apache-2.0 |
 | futures-channel | 0.3.34 | MIT OR Apache-2.0 |
 | futures-core | 0.3.34 | MIT OR Apache-2.0 |
 | futures-io | 0.3.34 | MIT OR Apache-2.0 |
@@ -68,9 +68,8 @@ A crate that applies to only some of them is still listed; the set is the union.
 | getrandom | 0.4.3 | MIT OR Apache-2.0 |
 | globset | 0.4.20 | Unlicense OR MIT |
 | h2 | 0.4.19 | MIT |
-| hashbrown | 0.14.5 | MIT OR Apache-2.0 |
 | hashbrown | 0.17.1 | MIT OR Apache-2.0 |
-| hashlink | 0.9.1 | MIT OR Apache-2.0 |
+| hashlink | 0.12.3 | MIT OR Apache-2.0 |
 | heck | 0.5.0 | MIT OR Apache-2.0 |
 | http | 1.5.0 | MIT OR Apache-2.0 |
 | http-body | 1.1.0 | MIT |
@@ -95,7 +94,7 @@ A crate that applies to only some of them is still listed; the set is the union.
 | is_terminal_polyfill | 1.70.2 | MIT OR Apache-2.0 |
 | itoa | 1.0.18 | MIT OR Apache-2.0 |
 | libc | 0.2.189 | MIT OR Apache-2.0 |
-| libsqlite3-sys | 0.30.1 | MIT |
+| libsqlite3-sys | 0.39.1 | MIT |
 | linux-raw-sys | 0.12.1 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT |
 | litemap | 0.8.3 | Unicode-3.0 |
 | log | 0.4.34 | MIT OR Apache-2.0 |
@@ -110,13 +109,13 @@ A crate that applies to only some of them is still listed; the set is the union.
 | once_cell | 1.21.4 | MIT OR Apache-2.0 |
 | once_cell_polyfill | 1.70.2 | MIT OR Apache-2.0 |
 | percent-encoding | 2.3.2 | MIT OR Apache-2.0 |
-| pin-project-lite | 0.2.17 | Apache-2.0 OR MIT |
+| pin-project-lite | 0.2.19 | Apache-2.0 OR MIT |
 | pkg-config | 0.3.34 | MIT OR Apache-2.0 |
 | potential_utf | 0.1.6 | Unicode-3.0 |
 | proc-macro2 | 1.0.107 | MIT OR Apache-2.0 |
 | quinn | 0.11.11 | MIT OR Apache-2.0 |
 | quinn-proto | 0.11.19 | MIT OR Apache-2.0 |
-| quinn-udp | 0.5.15 | MIT OR Apache-2.0 |
+| quinn-udp | 0.5.16 | MIT OR Apache-2.0 |
 | quote | 1.0.47 | MIT OR Apache-2.0 |
 | rand | 0.10.2 | MIT OR Apache-2.0 |
 | rand_core | 0.10.1 | MIT OR Apache-2.0 |
@@ -125,19 +124,19 @@ A crate that applies to only some of them is still listed; the set is the union.
 | regex-syntax | 0.8.11 | MIT OR Apache-2.0 |
 | reqwest | 0.12.28 | MIT OR Apache-2.0 |
 | ring | 0.17.14 | Apache-2.0 AND ISC |
-| rusqlite | 0.32.1 | MIT |
+| rusqlite | 0.41.1 | MIT |
 | rustc-hash | 2.1.3 | Apache-2.0 OR MIT |
-| rustix | 1.1.4 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT |
+| rustix | 1.1.6 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT |
 | rustls | 0.23.46 | Apache-2.0 OR ISC OR MIT |
 | rustls-pki-types | 1.15.1 | MIT OR Apache-2.0 |
 | rustls-webpki | 0.103.16 | ISC |
 | ryu | 1.0.23 | Apache-2.0 OR BSL-1.0 |
 | same-file | 1.0.6 | Unlicense/MIT |
 | scopeguard | 1.2.0 | MIT OR Apache-2.0 |
-| serde | 1.0.229 | MIT OR Apache-2.0 |
-| serde_core | 1.0.229 | MIT OR Apache-2.0 |
-| serde_derive | 1.0.229 | MIT OR Apache-2.0 |
-| serde_json | 1.0.151 | MIT OR Apache-2.0 |
+| serde | 1.0.230 | MIT OR Apache-2.0 |
+| serde_core | 1.0.230 | MIT OR Apache-2.0 |
+| serde_derive | 1.0.230 | MIT OR Apache-2.0 |
+| serde_json | 1.0.157 | MIT OR Apache-2.0 |
 | serde_urlencoded | 0.7.1 | MIT/Apache-2.0 |
 | shlex | 2.0.1 | MIT OR Apache-2.0 |
 | slab | 0.4.12 | MIT |
@@ -169,12 +168,11 @@ A crate that applies to only some of them is still listed; the set is the union.
 | unicode-ident | 1.0.24 | (MIT OR Apache-2.0) AND Unicode-3.0 |
 | unicode-normalization | 0.1.25 | MIT OR Apache-2.0 |
 | untrusted | 0.9.0 | ISC |
-| url | 2.5.8 | MIT OR Apache-2.0 |
+| url | 2.5.9 | MIT OR Apache-2.0 |
 | urlencoding | 2.1.3 | MIT |
 | utf8_iter | 1.0.4 | Apache-2.0 OR MIT |
 | utf8parse | 0.2.2 | Apache-2.0 OR MIT |
 | vcpkg | 0.2.15 | MIT/Apache-2.0 |
-| version_check | 0.9.5 | MIT/Apache-2.0 |
 | walkdir | 2.5.0 | Unlicense/MIT |
 | want | 0.3.1 | MIT |
 | webpki-roots | 1.0.11 | CDLA-Permissive-2.0 |
@@ -197,7 +195,6 @@ A crate that applies to only some of them is still listed; the set is the union.
 | writeable | 0.6.4 | Unicode-3.0 |
 | yoke | 0.8.3 | Unicode-3.0 |
 | yoke-derive | 0.8.2 | Unicode-3.0 |
-| zerocopy | 0.8.56 | BSD-2-Clause OR Apache-2.0 OR MIT |
 | zerofrom | 0.1.8 | Unicode-3.0 |
 | zerofrom-derive | 0.1.7 | Unicode-3.0 |
 | zeroize | 1.9.0 | Apache-2.0 OR MIT |
@@ -206,7 +203,7 @@ A crate that applies to only some of them is still listed; the set is the union.
 | zerovec-derive | 0.11.6 | Unicode-3.0 |
 | zmij | 1.0.23 | MIT |
 
-187 crates in total.
+184 crates in total.
 
 ## Licence texts
 
@@ -544,41 +541,7 @@ This project is dual-licensed under the Unlicense and MIT licenses.
 You may use this code under the terms of either license.
 ```
 
-### 4. LICENSE-MIT
-
-Applies to:
-
-- ahash 0.8.12
-
-```
-Copyright (c) 2018 Tom Kaitchuck
-
-Permission is hereby granted, free of charge, to any
-person obtaining a copy of this software and associated
-documentation files (the "Software"), to deal in the
-Software without restriction, including without
-limitation the rights to use, copy, modify, merge,
-publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software
-is furnished to do so, subject to the following
-conditions:
-
-The above copyright notice and this permission notice
-shall be included in all copies or substantial portions
-of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
-ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
-TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
-PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
-SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
-IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-DEALINGS IN THE SOFTWARE.
-```
-
-### 5. LICENSE
+### 4. LICENSE
 
 Applies to:
 
@@ -606,7 +569,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### 6. LICENSE-MIT
+### 5. LICENSE-MIT
 
 Applies to:
 
@@ -634,7 +597,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### 7. LICENSE-ZLIB
+### 6. LICENSE-ZLIB
 
 Applies to:
 
@@ -662,7 +625,7 @@ the following restrictions:
 3. This notice may not be removed or altered from any source distribution.
 ```
 
-### 8. LICENSE-MIT
+### 7. LICENSE-MIT
 
 Applies to:
 
@@ -696,11 +659,11 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 9. LICENSE-APACHE
+### 8. LICENSE-APACHE
 
 Applies to:
 
-- pin-project-lite 0.2.17
+- pin-project-lite 0.2.19
 - sync_wrapper 1.0.2
 
 ```
@@ -883,7 +846,7 @@ Applies to:
    END OF TERMS AND CONDITIONS
 ```
 
-### 10. LICENSE-MIT
+### 9. LICENSE-MIT
 
 Applies to:
 
@@ -913,7 +876,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### 11. LICENSE-MIT
+### 10. LICENSE-MIT
 
 Applies to:
 
@@ -947,7 +910,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### 12. LICENSE-MIT
+### 11. LICENSE-MIT
 
 Applies to:
 
@@ -981,7 +944,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 13. LICENSE-MIT
+### 12. LICENSE-MIT
 
 Applies to:
 
@@ -997,42 +960,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### 14. LICENSE-MIT
-
-Applies to:
-
-- zerocopy 0.8.56
-
-```
-Copyright 2023 The Fuchsia Authors
-
-Permission is hereby granted, free of charge, to any
-person obtaining a copy of this software and associated
-documentation files (the "Software"), to deal in the
-Software without restriction, including without
-limitation the rights to use, copy, modify, merge,
-publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software
-is furnished to do so, subject to the following
-conditions:
-
-The above copyright notice and this permission notice
-shall be included in all copies or substantial portions
-of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
-ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
-TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
-PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
-SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
-IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-DEALINGS IN THE SOFTWARE.
-
-```
-
-### 15. LICENSE-MIT.md
+### 13. LICENSE-MIT.md
 
 Applies to:
 
@@ -1062,7 +990,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### 16. NOTICES.md
+### 14. NOTICES.md
 
 Applies to:
 
@@ -1097,7 +1025,7 @@ The `cfg_aliases!` macro uses a lot of the code from [`tectonic_cfg_support::tar
 ---
 ```
 
-### 17. LICENSE
+### 15. LICENSE
 
 Applies to:
 
@@ -1129,7 +1057,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### 18. LICENSE.txt
+### 16. LICENSE.txt
 
 Applies to:
 
@@ -1154,7 +1082,7 @@ DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
 OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### 19. LICENSE-MIT
+### 17. LICENSE-MIT
 
 Applies to:
 
@@ -1189,11 +1117,11 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 20. LICENSE-MIT
+### 18. LICENSE-MIT
 
 Applies to:
 
-- form_urlencoded 1.2.2
+- form_urlencoded 1.2.3
 
 ```
 Copyright (c) 2013-2016 The rust-url developers
@@ -1223,7 +1151,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 21. LICENSE
+### 19. LICENSE
 
 Applies to:
 
@@ -1239,7 +1167,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### 22. LICENSE-MIT
+### 20. LICENSE-MIT
 
 Applies to:
 
@@ -1274,7 +1202,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 23. LICENSE-MIT
+### 21. LICENSE-MIT
 
 Applies to:
 
@@ -1284,14 +1212,14 @@ Applies to:
 - itoa 1.0.18
 - linux-raw-sys 0.12.1
 - once_cell 1.21.4
-- pin-project-lite 0.2.17
+- pin-project-lite 0.2.19
 - proc-macro2 1.0.107
 - quote 1.0.47
-- rustix 1.1.4
-- serde 1.0.229
-- serde_core 1.0.229
-- serde_derive 1.0.229
-- serde_json 1.0.151
+- rustix 1.1.6
+- serde 1.0.230
+- serde_core 1.0.230
+- serde_derive 1.0.230
+- serde_json 1.0.157
 - syn 2.0.119
 - syn 3.0.5
 - thiserror 2.0.20
@@ -1325,7 +1253,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 24. LICENSE
+### 22. LICENSE
 
 Applies to:
 
@@ -1360,7 +1288,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 25. LICENSE
+### 23. LICENSE
 
 Applies to:
 
@@ -1391,12 +1319,12 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### 26. LICENSE-Apache-2.0_WITH_LLVM-exception
+### 24. LICENSE-Apache-2.0_WITH_LLVM-exception
 
 Applies to:
 
 - linux-raw-sys 0.12.1
-- rustix 1.1.4
+- rustix 1.1.6
 
 ```
 
@@ -1621,7 +1549,7 @@ Software.
 
 ```
 
-### 27. LICENSE-APACHE
+### 25. LICENSE-APACHE
 
 Applies to:
 
@@ -1837,7 +1765,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### 28. LICENSE-MIT
+### 26. LICENSE-MIT
 
 Applies to:
 
@@ -1871,7 +1799,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 29. LICENSE
+### 27. LICENSE
 
 Applies to:
 
@@ -1899,7 +1827,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### 30. LICENSE-MIT
+### 28. LICENSE-MIT
 
 Applies to:
 
@@ -1930,7 +1858,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.```
 
-### 31. LICENSE
+### 29. LICENSE
 
 Applies to:
 
@@ -1948,7 +1876,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### 32. LICENSE-APACHE
+### 30. LICENSE-APACHE
 
 Applies to:
 
@@ -2133,7 +2061,7 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 END OF TERMS AND CONDITIONS
 ```
 
-### 33. LICENSE-MIT
+### 31. LICENSE-MIT
 
 Applies to:
 
@@ -2172,7 +2100,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 34. LICENSE-MIT
+### 32. LICENSE-MIT
 
 Applies to:
 
@@ -2201,7 +2129,7 @@ THE SOFTWARE.
 
 ```
 
-### 35. LICENSE-MIT
+### 33. LICENSE-MIT
 
 Applies to:
 
@@ -2235,7 +2163,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 36. LICENSE-ZLIB.md
+### 34. LICENSE-ZLIB.md
 
 Applies to:
 
@@ -2264,7 +2192,7 @@ freely, subject to the following restrictions:
 
 ```
 
-### 37. LICENSE
+### 35. LICENSE
 
 Applies to:
 
@@ -2300,7 +2228,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 38. LICENSE-MIT
+### 36. LICENSE-MIT
 
 Applies to:
 
@@ -2335,7 +2263,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 39. LICENSE-MIT
+### 37. LICENSE-MIT
 
 Applies to:
 
@@ -2365,7 +2293,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### 40. LICENSE
+### 38. LICENSE
 
 Applies to:
 
@@ -2399,7 +2327,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 41. LICENSE-APACHE
+### 39. LICENSE-APACHE
 
 Applies to:
 
@@ -2609,7 +2537,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### 42. LICENSE-MIT
+### 40. LICENSE-MIT
 
 Applies to:
 
@@ -2638,7 +2566,7 @@ THE SOFTWARE.
 
 ```
 
-### 43. LICENSE-MIT
+### 41. LICENSE-MIT
 
 Applies to:
 
@@ -2654,13 +2582,13 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### 44. LICENSE-MIT
+### 42. LICENSE-MIT
 
 Applies to:
 
 - quinn 0.11.11
 - quinn-proto 0.11.19
-- quinn-udp 0.5.15
+- quinn-udp 0.5.16
 
 ```
 Copyright (c) 2018 The quinn Developers
@@ -2672,7 +2600,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### 45. LICENSE-APACHE.md
+### 43. LICENSE-APACHE.md
 
 Applies to:
 
@@ -2883,7 +2811,7 @@ Applies to:
 
 ```
 
-### 46. LICENSE
+### 44. LICENSE
 
 Applies to:
 
@@ -2917,7 +2845,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 47. LICENSE-MIT
+### 45. LICENSE-MIT
 
 Applies to:
 
@@ -2952,7 +2880,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 48. LICENSE-APACHE
+### 46. LICENSE-APACHE
 
 Applies to:
 
@@ -2974,7 +2902,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### 49. LICENSE-MIT
+### 47. LICENSE-MIT
 
 Applies to:
 
@@ -3012,7 +2940,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 50. LICENSE
+### 48. LICENSE
 
 Applies to:
 
@@ -3041,7 +2969,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### 51. LICENSE
+### 49. LICENSE
 
 Applies to:
 
@@ -3069,7 +2997,7 @@ The files under third-party/chromium are licensed as described in
 third-party/chromium/LICENSE.
 ```
 
-### 52. LICENSE-MIT
+### 50. LICENSE-MIT
 
 Applies to:
 
@@ -3102,7 +3030,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.```
 
-### 53. LICENSE-APACHE
+### 51. LICENSE-APACHE
 
 Applies to:
 
@@ -3313,7 +3241,7 @@ limitations under the License.
 
 ```
 
-### 54. LICENSE-MIT
+### 52. LICENSE-MIT
 
 Applies to:
 
@@ -3347,7 +3275,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 55. LICENSE-THIRD-PARTY
+### 53. LICENSE-THIRD-PARTY
 
 Applies to:
 
@@ -3401,7 +3329,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 56. LICENSE-APACHE
+### 54. LICENSE-APACHE
 
 Applies to:
 
@@ -3411,10 +3339,10 @@ Applies to:
 - proc-macro2 1.0.107
 - quote 1.0.47
 - ryu 1.0.23
-- serde 1.0.229
-- serde_core 1.0.229
-- serde_derive 1.0.229
-- serde_json 1.0.151
+- serde 1.0.230
+- serde_core 1.0.230
+- serde_derive 1.0.230
+- serde_json 1.0.157
 - serde_urlencoded 0.7.1
 - syn 2.0.119
 - syn 3.0.5
@@ -3602,7 +3530,7 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 END OF TERMS AND CONDITIONS
 ```
 
-### 57. LICENSE-MIT
+### 55. LICENSE-MIT
 
 Applies to:
 
@@ -3640,7 +3568,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 58. LICENSE-MIT
+### 56. LICENSE-MIT
 
 Applies to:
 
@@ -3674,7 +3602,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 59. LICENSE-MIT
+### 57. LICENSE-MIT
 
 Applies to:
 
@@ -3714,7 +3642,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 60. COPYING
+### 58. COPYING
 
 Applies to:
 
@@ -3731,7 +3659,7 @@ This project is licensed under either of
 at your option.
 ```
 
-### 61. LICENSE-APACHE
+### 59. LICENSE-APACHE
 
 Applies to:
 
@@ -3941,7 +3869,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### 62. LICENSE-MIT
+### 60. LICENSE-MIT
 
 Applies to:
 
@@ -3971,7 +3899,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### 63. LICENSE-APACHE
+### 61. LICENSE-APACHE
 
 Applies to:
 
@@ -4168,7 +4096,7 @@ APPENDIX: How to apply the Apache License to your work.
    identification within third-party archives.
 ```
 
-### 64. LICENSE-MIT
+### 62. LICENSE-MIT
 
 Applies to:
 
@@ -4207,7 +4135,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### 65. LICENSE-MIT
+### 63. LICENSE-MIT
 
 Applies to:
 
@@ -4242,7 +4170,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 66. LICENSE-MIT
+### 64. LICENSE-MIT
 
 Applies to:
 
@@ -4276,7 +4204,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 67. LICENSE-MIT
+### 65. LICENSE-MIT
 
 Applies to:
 
@@ -4310,7 +4238,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 68. LICENSE-APACHE
+### 66. LICENSE-APACHE
 
 Applies to:
 
@@ -4520,7 +4448,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### 69. LICENSE.txt
+### 67. LICENSE.txt
 
 Applies to:
 
@@ -4542,7 +4470,7 @@ Applies to:
 // OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
-### 70. LICENSE-MIT
+### 68. LICENSE-MIT
 
 Applies to:
 
@@ -4577,7 +4505,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 71. LICENSE-ISC
+### 69. LICENSE-ISC
 
 Applies to:
 
@@ -4602,7 +4530,7 @@ ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 ```
 
-### 72. UNLICENSE
+### 70. UNLICENSE
 
 Applies to:
 
@@ -4641,40 +4569,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <http://unlicense.org/>
 ```
 
-### 73. LICENSE-BSD
-
-Applies to:
-
-- zerocopy 0.8.56
-
-```
-Copyright 2019 The Fuchsia Authors.
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are
-met:
-
-   * Redistributions of source code must retain the above copyright
-notice, this list of conditions and the following disclaimer.
-   * Redistributions in binary form must reproduce the above
-copyright notice, this list of conditions and the following disclaimer
-in the documentation and/or other materials provided with the
-distribution.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
-OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
-LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
-DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
-THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-```
-
-### 74. LICENSE-ZLIB.md
+### 71. LICENSE-ZLIB.md
 
 Applies to:
 
@@ -4694,7 +4589,7 @@ Permission is granted to anyone to use this software for any purpose, including 
 3. This notice may not be removed or altered from any source distribution.
 ```
 
-### 75. LICENSE-MIT
+### 72. LICENSE-MIT
 
 Applies to:
 
@@ -4728,7 +4623,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 76. LICENSE-APACHE
+### 73. LICENSE-APACHE
 
 Applies to:
 
@@ -4938,7 +4833,7 @@ Applies to:
    limitations under the License.
 ```
 
-### 77. LICENSE
+### 74. LICENSE
 
 Applies to:
 
@@ -4973,7 +4868,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 78. LICENSE-MIT
+### 75. LICENSE-MIT
 
 Applies to:
 
@@ -5007,7 +4902,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 79. LICENSE-MIT
+### 76. LICENSE-MIT
 
 Applies to:
 
@@ -5041,7 +4936,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 80. LICENSE-APACHE
+### 77. LICENSE-APACHE
 
 Applies to:
 
@@ -5251,7 +5146,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### 81. LICENSE-MIT
+### 78. LICENSE-MIT
 
 Applies to:
 
@@ -5285,7 +5180,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 82. LICENSE
+### 79. LICENSE
 
 Applies to:
 
@@ -5319,7 +5214,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 83. LICENSE-MIT
+### 80. LICENSE-MIT
 
 Applies to:
 
@@ -5347,7 +5242,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### 84. LICENSE-MIT
+### 81. LICENSE-MIT
 
 Applies to:
 
@@ -5381,7 +5276,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 85. LICENSE.txt
+### 82. LICENSE.txt
 
 Applies to:
 
@@ -5630,7 +5525,7 @@ limitations under the License.
 
 ```
 
-### 86. LICENSE-APACHE
+### 83. LICENSE-APACHE
 
 Applies to:
 
@@ -5814,218 +5709,7 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 
 END OF TERMS AND CONDITIONS```
 
-### 87. LICENSE-APACHE
-
-Applies to:
-
-- zerocopy 0.8.56
-
-```
-                                 Apache License
-                           Version 2.0, January 2004
-                        http://www.apache.org/licenses/
-
-   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
-
-   1. Definitions.
-
-      "License" shall mean the terms and conditions for use, reproduction,
-      and distribution as defined by Sections 1 through 9 of this document.
-
-      "Licensor" shall mean the copyright owner or entity authorized by
-      the copyright owner that is granting the License.
-
-      "Legal Entity" shall mean the union of the acting entity and all
-      other entities that control, are controlled by, or are under common
-      control with that entity. For the purposes of this definition,
-      "control" means (i) the power, direct or indirect, to cause the
-      direction or management of such entity, whether by contract or
-      otherwise, or (ii) ownership of fifty percent (50%) or more of the
-      outstanding shares, or (iii) beneficial ownership of such entity.
-
-      "You" (or "Your") shall mean an individual or Legal Entity
-      exercising permissions granted by this License.
-
-      "Source" form shall mean the preferred form for making modifications,
-      including but not limited to software source code, documentation
-      source, and configuration files.
-
-      "Object" form shall mean any form resulting from mechanical
-      transformation or translation of a Source form, including but
-      not limited to compiled object code, generated documentation,
-      and conversions to other media types.
-
-      "Work" shall mean the work of authorship, whether in Source or
-      Object form, made available under the License, as indicated by a
-      copyright notice that is included in or attached to the work
-      (an example is provided in the Appendix below).
-
-      "Derivative Works" shall mean any work, whether in Source or Object
-      form, that is based on (or derived from) the Work and for which the
-      editorial revisions, annotations, elaborations, or other modifications
-      represent, as a whole, an original work of authorship. For the purposes
-      of this License, Derivative Works shall not include works that remain
-      separable from, or merely link (or bind by name) to the interfaces of,
-      the Work and Derivative Works thereof.
-
-      "Contribution" shall mean any work of authorship, including
-      the original version of the Work and any modifications or additions
-      to that Work or Derivative Works thereof, that is intentionally
-      submitted to Licensor for inclusion in the Work by the copyright owner
-      or by an individual or Legal Entity authorized to submit on behalf of
-      the copyright owner. For the purposes of this definition, "submitted"
-      means any form of electronic, verbal, or written communication sent
-      to the Licensor or its representatives, including but not limited to
-      communication on electronic mailing lists, source code control systems,
-      and issue tracking systems that are managed by, or on behalf of, the
-      Licensor for the purpose of discussing and improving the Work, but
-      excluding communication that is conspicuously marked or otherwise
-      designated in writing by the copyright owner as "Not a Contribution."
-
-      "Contributor" shall mean Licensor and any individual or Legal Entity
-      on behalf of whom a Contribution has been received by Licensor and
-      subsequently incorporated within the Work.
-
-   2. Grant of Copyright License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      copyright license to reproduce, prepare Derivative Works of,
-      publicly display, publicly perform, sublicense, and distribute the
-      Work and such Derivative Works in Source or Object form.
-
-   3. Grant of Patent License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      (except as stated in this section) patent license to make, have made,
-      use, offer to sell, sell, import, and otherwise transfer the Work,
-      where such license applies only to those patent claims licensable
-      by such Contributor that are necessarily infringed by their
-      Contribution(s) alone or by combination of their Contribution(s)
-      with the Work to which such Contribution(s) was submitted. If You
-      institute patent litigation against any entity (including a
-      cross-claim or counterclaim in a lawsuit) alleging that the Work
-      or a Contribution incorporated within the Work constitutes direct
-      or contributory patent infringement, then any patent licenses
-      granted to You under this License for that Work shall terminate
-      as of the date such litigation is filed.
-
-   4. Redistribution. You may reproduce and distribute copies of the
-      Work or Derivative Works thereof in any medium, with or without
-      modifications, and in Source or Object form, provided that You
-      meet the following conditions:
-
-      (a) You must give any other recipients of the Work or
-          Derivative Works a copy of this License; and
-
-      (b) You must cause any modified files to carry prominent notices
-          stating that You changed the files; and
-
-      (c) You must retain, in the Source form of any Derivative Works
-          that You distribute, all copyright, patent, trademark, and
-          attribution notices from the Source form of the Work,
-          excluding those notices that do not pertain to any part of
-          the Derivative Works; and
-
-      (d) If the Work includes a "NOTICE" text file as part of its
-          distribution, then any Derivative Works that You distribute must
-          include a readable copy of the attribution notices contained
-          within such NOTICE file, excluding those notices that do not
-          pertain to any part of the Derivative Works, in at least one
-          of the following places: within a NOTICE text file distributed
-          as part of the Derivative Works; within the Source form or
-          documentation, if provided along with the Derivative Works; or,
-          within a display generated by the Derivative Works, if and
-          wherever such third-party notices normally appear. The contents
-          of the NOTICE file are for informational purposes only and
-          do not modify the License. You may add Your own attribution
-          notices within Derivative Works that You distribute, alongside
-          or as an addendum to the NOTICE text from the Work, provided
-          that such additional attribution notices cannot be construed
-          as modifying the License.
-
-      You may add Your own copyright statement to Your modifications and
-      may provide additional or different license terms and conditions
-      for use, reproduction, or distribution of Your modifications, or
-      for any such Derivative Works as a whole, provided Your use,
-      reproduction, and distribution of the Work otherwise complies with
-      the conditions stated in this License.
-
-   5. Submission of Contributions. Unless You explicitly state otherwise,
-      any Contribution intentionally submitted for inclusion in the Work
-      by You to the Licensor shall be under the terms and conditions of
-      this License, without any additional terms or conditions.
-      Notwithstanding the above, nothing herein shall supersede or modify
-      the terms of any separate license agreement you may have executed
-      with Licensor regarding such Contributions.
-
-   6. Trademarks. This License does not grant permission to use the trade
-      names, trademarks, service marks, or product names of the Licensor,
-      except as required for reasonable and customary use in describing the
-      origin of the Work and reproducing the content of the NOTICE file.
-
-   7. Disclaimer of Warranty. Unless required by applicable law or
-      agreed to in writing, Licensor provides the Work (and each
-      Contributor provides its Contributions) on an "AS IS" BASIS,
-      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-      implied, including, without limitation, any warranties or conditions
-      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
-      PARTICULAR PURPOSE. You are solely responsible for determining the
-      appropriateness of using or redistributing the Work and assume any
-      risks associated with Your exercise of permissions under this License.
-
-   8. Limitation of Liability. In no event and under no legal theory,
-      whether in tort (including negligence), contract, or otherwise,
-      unless required by applicable law (such as deliberate and grossly
-      negligent acts) or agreed to in writing, shall any Contributor be
-      liable to You for damages, including any direct, indirect, special,
-      incidental, or consequential damages of any character arising as a
-      result of this License or out of the use or inability to use the
-      Work (including but not limited to damages for loss of goodwill,
-      work stoppage, computer failure or malfunction, or any and all
-      other commercial damages or losses), even if such Contributor
-      has been advised of the possibility of such damages.
-
-   9. Accepting Warranty or Additional Liability. While redistributing
-      the Work or Derivative Works thereof, You may choose to offer,
-      and charge a fee for, acceptance of support, warranty, indemnity,
-      or other liability obligations and/or rights consistent with this
-      License. However, in accepting such obligations, You may act only
-      on Your own behalf and on Your sole responsibility, not on behalf
-      of any other Contributor, and only if You agree to indemnify,
-      defend, and hold each Contributor harmless for any liability
-      incurred by, or claims asserted against, such Contributor by reason
-      of your accepting any such warranty or additional liability.
-
-   END OF TERMS AND CONDITIONS
-
-   APPENDIX: How to apply the Apache License to your work.
-
-      To apply the Apache License to your work, attach the following
-      boilerplate notice, with the fields enclosed by brackets "[]"
-      replaced with your own identifying information. (Don't include
-      the brackets!)  The text should be enclosed in the appropriate
-      comment syntax for the file format. We also recommend that a
-      file or class name and description of purpose be included on the
-      same "printed page" as the copyright notice for easier
-      identification within third-party archives.
-
-   Copyright 2023 The Fuchsia Authors
-
-   Licensed under the Apache License, Version 2.0 (the "License");
-   you may not use this file except in compliance with the License.
-   You may obtain a copy of the License at
-
-       http://www.apache.org/licenses/LICENSE-2.0
-
-   Unless required by applicable law or agreed to in writing, software
-   distributed under the License is distributed on an "AS IS" BASIS,
-   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-   See the License for the specific language governing permissions and
-   limitations under the License.
-
-```
-
-### 88. LICENSE
+### 84. LICENSE
 
 Applies to:
 
@@ -6053,7 +5737,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### 89. LICENSE
+### 85. LICENSE
 
 Applies to:
 
@@ -6183,11 +5867,10 @@ express Statement of Purpose.
     this CC0 or use of the Work.
 ```
 
-### 90. LICENSE-APACHE
+### 86. LICENSE-APACHE
 
 Applies to:
 
-- ahash 0.8.12
 - atomic-waker 1.1.2
 - autocfg 1.5.1
 - base64 0.22.1
@@ -6205,8 +5888,7 @@ Applies to:
 - filetime 0.2.29
 - find-msvc-tools 0.1.12
 - fnv 1.0.7
-- form_urlencoded 1.2.2
-- hashbrown 0.14.5
+- form_urlencoded 1.2.3
 - hashbrown 0.17.1
 - heck 0.5.0
 - httparse 1.10.1
@@ -6222,15 +5904,14 @@ Applies to:
 - pkg-config 0.3.34
 - regex-automata 0.4.18
 - regex-syntax 0.8.11
-- rustix 1.1.4
+- rustix 1.1.6
 - rustls 0.23.46
 - scopeguard 1.2.0
 - smallvec 1.16.0
 - socket2 0.6.5
 - stable_deref_trait 1.2.1
 - unicode-normalization 0.1.25
-- url 2.5.8
-- version_check 0.9.5
+- url 2.5.9
 
 ```
                               Apache License
@@ -6436,7 +6117,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### 91. LICENSE
+### 87. LICENSE
 
 Applies to:
 
@@ -6465,7 +6146,7 @@ THE SOFTWARE.
 
 ```
 
-### 92. LICENSE-APACHE
+### 88. LICENSE-APACHE
 
 Applies to:
 
@@ -6676,7 +6357,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### 93. LICENSE-APACHE
+### 89. LICENSE-APACHE
 
 Applies to:
 
@@ -6887,7 +6568,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### 94. LICENSE-APACHE
+### 90. LICENSE-APACHE
 
 Applies to:
 
@@ -7086,7 +6767,34 @@ Applies to:
    limitations under the License.
 ```
 
-### 95. LICENSE
+### 91. LICENSE
+
+Applies to:
+
+- foldhash 0.2.0
+
+```
+Copyright (c) 2024 Orson Peters
+
+This software is provided 'as-is', without any express or implied warranty. In
+no event will the authors be held liable for any damages arising from the use of
+this software.
+
+Permission is granted to anyone to use this software for any purpose, including
+commercial applications, and to alter it and redistribute it freely, subject to
+the following restrictions:
+
+1. The origin of this software must not be misrepresented; you must not claim
+    that you wrote the original software. If you use this software in a product,
+    an acknowledgment in the product documentation would be appreciated but is
+    not required.
+
+2. Altered source versions must be plainly marked as such, and must not be
+    misrepresented as being the original software.
+
+3. This notice may not be removed or altered from any source distribution.```
+
+### 92. LICENSE
 
 Applies to:
 
@@ -7120,13 +6828,13 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 96. LICENSE-MIT
+### 93. LICENSE-MIT
 
 Applies to:
 
 - idna 1.1.0
 - percent-encoding 2.3.2
-- url 2.5.8
+- url 2.5.9
 
 ```
 Copyright (c) 2013-2025 The rust-url developers
@@ -7156,7 +6864,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 97. LICENSE
+### 94. LICENSE
 
 Applies to:
 
@@ -7174,35 +6882,7 @@ See src/polyfill/once_cell/LICENSE-APACHE and src/polyfill/once_cell/LICENSE-MIT
 for the license to code that was sourced from the once_cell project.
 ```
 
-### 98. LICENSE-MIT
-
-Applies to:
-
-- version_check 0.9.5
-
-```
-The MIT License (MIT)
-Copyright (c) 2017-2018 Sergio Benitez
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of
-this software and associated documentation files (the "Software"), to deal in
-the Software without restriction, including without limitation the rights to
-use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software is furnished to do so,
-subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
-FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
-COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
-IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
-CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-```
-
-### 99. LICENSE-MIT
+### 95. LICENSE-MIT
 
 Applies to:
 
@@ -7236,7 +6916,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 100. LICENSE-MIT
+### 96. LICENSE-MIT
 
 Applies to:
 
@@ -7270,11 +6950,40 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 101. LICENSE-APACHE
+### 97. LICENSE
 
 Applies to:
 
-- hashlink 0.9.1
+- libsqlite3-sys 0.39.1
+- rusqlite 0.41.1
+
+```
+Copyright (c) 2014 The rusqlite developers
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+```
+
+### 98. LICENSE-APACHE
+
+Applies to:
+
+- hashlink 0.12.3
 
 ```
                               Apache License
@@ -7479,7 +7188,7 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.```
 
-### 102. LICENSE-APACHE
+### 99. LICENSE-APACHE
 
 Applies to:
 
@@ -7703,13 +7412,13 @@ Applies to:
 
 ```
 
-### 103. LICENSE-APACHE
+### 100. LICENSE-APACHE
 
 Applies to:
 
 - quinn 0.11.11
 - quinn-proto 0.11.19
-- quinn-udp 0.5.15
+- quinn-udp 0.5.16
 
 ```
                                  Apache License
@@ -7915,7 +7624,7 @@ Applies to:
    limitations under the License.
 ```
 
-### 104. LICENSE
+### 101. LICENSE
 
 Applies to:
 
@@ -7945,7 +7654,7 @@ THE SOFTWARE.
 
 ```
 
-### 105. LICENSE.md
+### 102. LICENSE.md
 
 Applies to:
 
@@ -8003,7 +7712,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  ```
 ```
 
-### 106. LICENSE-BOOST
+### 103. LICENSE-BOOST
 
 Applies to:
 
@@ -8035,7 +7744,7 @@ ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 107. LICENSE-MIT
+### 104. LICENSE-MIT
 
 Applies to:
 
@@ -8066,7 +7775,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### 108. LICENSE-APACHE
+### 105. LICENSE-APACHE
 
 Applies to:
 
@@ -8276,7 +7985,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### 109. LICENSE-MIT
+### 106. LICENSE-MIT
 
 Applies to:
 
@@ -8306,7 +8015,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### 110. LICENSE-APACHE
+### 107. LICENSE-APACHE
 
 Applies to:
 
@@ -8520,7 +8229,7 @@ Applies to:
    limitations under the License.
 ```
 
-### 111. LICENSE
+### 108. LICENSE
 
 Applies to:
 
@@ -8558,7 +8267,7 @@ NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE. 
 ```
 
-### 112. LICENSE-MIT
+### 109. LICENSE-MIT
 
 Applies to:
 
@@ -8592,7 +8301,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 113. LICENSE-MIT
+### 110. LICENSE-MIT
 
 Applies to:
 
@@ -8626,7 +8335,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 114. LICENSE-MIT
+### 111. LICENSE-MIT
 
 Applies to:
 
@@ -8660,7 +8369,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 115. LICENSE
+### 112. LICENSE
 
 Applies to:
 
@@ -8730,7 +8439,7 @@ of Data, including for example machine learning models and models'
 insights.
 ```
 
-### 116. LICENSE-MIT
+### 113. LICENSE-MIT
 
 Applies to:
 
@@ -8764,11 +8473,11 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 117. LICENSE-MIT
+### 114. LICENSE-MIT
 
 Applies to:
 
-- hashlink 0.9.1
+- hashlink 0.12.3
 
 ```
 This work is derived in part from the `linked-hash-map` crate, Copyright (c)
@@ -8798,7 +8507,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.```
 
-### 118. LICENSE-MIT
+### 115. LICENSE-MIT
 
 Applies to:
 
@@ -8832,7 +8541,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 119. LICENSE-other-bits
+### 116. LICENSE-other-bits
 
 Applies to:
 
@@ -8854,7 +8563,7 @@ OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN
 CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
-### 120. LICENSE
+### 117. LICENSE
 
 Applies to:
 
@@ -8926,36 +8635,7 @@ Portions of ICU4X may have been adapted from ICU4C and/or ICU4J.
 ICU 1.8.1 to ICU 57.1 © 1995-2016 International Business Machines Corporation and others.
 ```
 
-### 121. LICENSE
-
-Applies to:
-
-- libsqlite3-sys 0.30.1
-- rusqlite 0.32.1
-
-```
-Copyright (c) 2014-2021 The rusqlite developers
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-```
-
-### 122. LICENSE-UNICODE
+### 118. LICENSE-UNICODE
 
 Applies to:
 
@@ -9003,7 +8683,7 @@ dealings in these Data Files or Software without prior written
 authorization of the copyright holder.
 ```
 
-### 123. LICENSE-MIT
+### 119. LICENSE-MIT
 
 Applies to:
 
@@ -9037,7 +8717,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 124. LICENSE-MIT.md
+### 120. LICENSE-MIT.md
 
 Applies to:
 
@@ -9051,11 +8731,10 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### 125. LICENSE-MIT
+### 121. LICENSE-MIT
 
 Applies to:
 
-- hashbrown 0.14.5
 - hashbrown 0.17.1
 
 ```
