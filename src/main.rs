@@ -467,7 +467,7 @@ fn snapshot(
     o: &SyncOpts,
 ) -> Result<Snap> {
     let spinner = progress::Spinner::start("Scanning local files...");
-    let ignore = sync::load_ignore(&ws.root);
+    let ignore = sync::load_ignore(&ws.root)?;
     if !rel.is_empty() && sync::is_excluded(&ws.root, &ignore, abs) {
         spinner.finish();
         fail!(
@@ -494,7 +494,7 @@ fn snapshot(
         o.refresh,
     )?;
     let mut remote = cache.load(rel)?;
-    sync::filter_remote(&ws.root, &ignore, &mut remote);
+    sync::filter_remote(&ignore, &mut remote);
     spinner.finish();
     sync::fill_hashes(
         &ws.root,
@@ -506,7 +506,18 @@ fn snapshot(
         o.threads.into(),
     )?;
     let collisions = if case_insensitive_fs(ws) {
-        sync::case_collisions(&local, &remote)
+        // What the selected path or a parent of it collides with lies outside the subtree loaded.
+        let mut others = BTreeMap::new();
+        if !rel.is_empty() {
+            others = cache.load("")?;
+            others.retain(|p, _| sync::is_other_spelling(p, rel));
+        }
+        sync::filter_remote(&ignore, &mut others);
+        if others.is_empty() {
+            sync::case_collisions(&local, &remote)
+        } else {
+            local.keys().chain(remote.keys()).cloned().collect()
+        }
     } else {
         BTreeSet::new()
     };
@@ -977,8 +988,17 @@ fn status(check: bool) -> Result<()> {
         }
     }
     let ignore = ws.ignore_file();
-    match std::fs::read_to_string(&ignore) {
-        Ok(text) => {
+    let rules = sync::load_ignore(&ws.root).map(|_| std::fs::read_to_string(&ignore));
+    match rules {
+        Err(e) => {
+            lines.push(format!(
+                "Ignore file     : {} (unusable: {})",
+                ignore.display(),
+                sync::display(&format!("{e:#}"))
+            ));
+            event["ignore_file"] = serde_json::json!({ "path": ignore.to_string_lossy(), "patterns": null, "error": format!("{e:#}") });
+        }
+        Ok(Ok(text)) => {
             let n = text
                 .lines()
                 .map(str::trim)
@@ -991,7 +1011,7 @@ fn status(check: bool) -> Result<()> {
             event["ignore_file"] =
                 serde_json::json!({ "path": ignore.to_string_lossy(), "patterns": n });
         }
-        Err(_) => {
+        Ok(Err(_)) => {
             lines.push(format!("Ignore file     : {} (absent)", ignore.display()));
             event["ignore_file"] =
                 serde_json::json!({ "path": ignore.to_string_lossy(), "patterns": null });

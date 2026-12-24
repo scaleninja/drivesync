@@ -127,7 +127,9 @@ Options for `push`, `pull` and `diff`:
 | `--delete` | `push`/`pull` only. After the transfers, remove from the destination whatever no longer exists on the source: `push` moves Drive entries to the Drive trash; `pull` moves local files to the Trash on macOS or the Recycle Bin on Windows, and deletes them on Linux. Off by default; see [Deleting](#deleting-with---delete). |
 
 Put gitignore-style patterns in `.driveignore` at the sync root to leave things out (`init` creates
-one with `.DS_Store` and `._*`). `.gd/`, symlinks and non-regular files are never synced.
+one with `.DS_Store` and `._*`). `.gd/`, symlinks and non-regular files are never synced. The
+file must be UTF-8 and every pattern must parse: `dsync` stops with an error rather than sync
+without a rule it cannot apply.
 `.driveignore` itself syncs like any file, except that `pull` never replaces or deletes an existing
 local copy: it decides what `push` uploads, so anyone who can edit the Drive folder could otherwise
 make your next push upload what you meant to keep back. A differing Drive copy is reported as a
@@ -174,7 +176,7 @@ render its own text (`note` is English and may change; `reason` will not). Absen
 |---|---|
 | `modify` | `local_newer`, `remote_newer` (the source is newer), `forced_destination_newer` (`--force` overwrote a newer copy), `modified_same_mtime` (content differs at equal mtime) |
 | `conflict` | `local_newer`, `remote_newer` (the destination is newer), `modified_same_mtime`, `case_collision` |
-| `skip` | `native_doc_not_overwritten`, `native_doc_no_export`, `native_doc_not_trashed`, `type_mismatch` (folder on one side, file on the other), `type_mismatch_below` (under such a path; `--delete` only), `outside_sync` (exists locally as a symlink, special file or ignored folder; `--delete` only), `unreadable_folder` (under a local folder that could not be read; `--delete` only), `ignore_file_kept` (`pull` never replaces or deletes the local `.driveignore`) |
+| `skip` | `native_doc_not_overwritten`, `native_doc_no_export`, `native_doc_not_trashed`, `type_mismatch` (folder on one side, file on the other), `type_mismatch_below` (under such a path; `--delete` only), `outside_sync` (exists locally as a symlink, special file or ignored folder; `--delete` only), `unreadable_folder` (under a local folder that could not be read; `--delete` only), `ignore_file_kept` (`pull` never replaces or deletes the local `.driveignore`), `name_too_long` (a local name over 255 bytes, which cannot be compared with Drive: never uploaded, never deleted) |
 | `error` | `unreadable` |
 
 Error codes, present in the `error` event and in brackets at the end of every text error:
@@ -291,7 +293,7 @@ The guards:
 - Never deleted: Google Docs, Sheets and Slides; the local `.driveignore` (on pull); names that collide only by case or Unicode
   normalization on a case-folding filesystem; anything below a path that is a folder on one side
   and a file on the other; anything below a local folder that could not be read; anything
-  `.driveignore` excludes; and, on push, anything that exists locally in a form the sync does not
+  `.driveignore` excludes; on pull, a local name over 255 bytes; and, on push, anything that exists locally in a form the sync does not
   cover (a symlink, a special file, or a folder the ignore rules prune). A folder that still
   contains such entries (a `.DS_Store`, a Google Doc, or content beyond the configured depth) is
   kept and reported as skipped, as is a Drive file owned by someone else, which only its owner can
@@ -324,8 +326,8 @@ The guards:
   Unicode normalization are one local file, so such pairs are reported as collisions and never
   transferred (HFS+ stores accented names in NFD form, which can trigger this for names created on
   Drive). Filesystems with coarse timestamps (FAT, exFAT, some network shares) cause more hashing
-  but no wrong decisions, since content is compared by MD5. Names longer than 255 bytes cannot be
-  local files and are skipped. dsync's own names are reserved in every spelling a case-folding
+  but no wrong decisions, since content is compared by MD5. Names longer than 255 bytes are
+  skipped on both sides. dsync's own names are reserved in every spelling a case-folding
   filesystem could resolve to them, on every platform: `.gd` in any case (or with a trailing dot or
   space) and names ending in `.dsync-part` in any case are never synced, even on Linux.
 

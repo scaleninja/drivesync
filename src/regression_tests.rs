@@ -718,8 +718,8 @@ fn pull_listing(children: Vec<Value>, nested: Vec<(&'static str, Vec<Value>)>) -
     let drive = server.drive();
     let mut remote = BTreeMap::new();
     drive.walk("ROOT", "", -1, &mut remote).unwrap();
-    let ignore = sync::load_ignore(&root.0);
-    sync::filter_remote(&root.0, &ignore, &mut remote);
+    let ignore = sync::load_ignore(&root.0).unwrap();
+    sync::filter_remote(&ignore, &mut remote);
     let local = sync::local_walk(&root.0, &root.0, -1, &ignore).unwrap();
     let plan = sync::plan_pull(&local, &remote, false, &BTreeSet::new());
     let cache = Cache::open(Path::new(":memory:")).unwrap();
@@ -771,4 +771,81 @@ fn pull_never_writes_outside_workspace_via_name() {
         let parent_hit = root.0.parent().unwrap().join(&marker);
         assert!(!parent_hit.exists(), "{name:?} escaped the workspace");
     }
+}
+
+#[test]
+fn a_scoped_run_sees_what_its_own_path_collides_with() {
+    // Drive has `docs` and a decomposed `Cafe\u{301}`; the same folders are `Docs` and composed
+    // `Caf\u{e9}` here. `push .` reported collisions, but `push Docs` created a second folder.
+    let server = Server::start(|r, _| match (r.method.as_str(), r.path.as_str()) {
+        ("GET", "/changes/startPageToken") => Reply::json(json!({ "startPageToken": "T" })),
+        ("GET", "/files/ROOT") => Reply::json(file("ROOT", "root", "", true)),
+        ("GET", "/files") => {
+            let mut files = vec![
+                file("D", "docs", "ROOT", true),
+                file("S", "sub", "D", true),
+                file("C", "Cafe\u{301}", "ROOT", true),
+                file("P", "plain", "ROOT", true),
+            ];
+            let q = r.query("q").unwrap_or_default();
+            if q != "trashed = false" {
+                files.retain(|f| q.contains(f["parents"][0].as_str().unwrap()));
+            }
+            Reply::json(json!({ "files": files }))
+        }
+        _ => Reply::status(404),
+    });
+    let dir = Dir::new();
+    let root = dunce::canonicalize(&dir.0).unwrap();
+    for d in [".gd", "Docs/sub", "Caf\u{e9}", "plain"] {
+        std::fs::create_dir_all(root.join(d)).unwrap();
+    }
+    std::fs::write(root.join(".gd/config.json"), b"{}").unwrap();
+    for f in [
+        "Docs/a.txt",
+        "Docs/sub/b.txt",
+        "Caf\u{e9}/c.txt",
+        "plain/d.txt",
+    ] {
+        std::fs::write(root.join(f), b"x").unwrap();
+    }
+    let ws = Workspace {
+        root,
+        config: config(),
+    };
+    if !case_insensitive_fs(&ws) {
+        return; // these are different folders on such a filesystem
+    }
+    let drive = server.drive();
+    let cache = Cache::open(Path::new(":memory:")).unwrap();
+    let opts = SyncOpts {
+        path: ".".into(),
+        force: false,
+        no_prompt: true,
+        threads: 1,
+        refresh: true,
+        fast: false,
+        verify: false,
+        delete: false,
+        dry_run: false,
+        skip_conflicts: false,
+    };
+    let plan = |rel: &str| {
+        let snap = snapshot(&ws, &drive, &cache, &ws.root.join(rel), rel, &opts).unwrap();
+        sync::plan_push(&snap.local, &snap.remote, false, &snap.collisions)
+    };
+    for rel in ["Docs", "Docs/sub", "Docs/a.txt", "Caf\u{e9}"] {
+        let plan = plan(rel);
+        assert!(plan.actions.is_empty(), "{rel}: {:?}", plan.actions);
+        assert!(!plan.conflicts.is_empty(), "{rel}");
+        assert!(plan
+            .conflicts
+            .iter()
+            .all(|c| c.reason == sync::Reason::CaseCollision));
+    }
+    let plain = plan("plain");
+    assert!(plain.conflicts.is_empty());
+    assert!(
+        matches!(&plain.actions[..], [sync::Action::Upload { path, .. }] if path == "plain/d.txt")
+    );
 }

@@ -17,7 +17,7 @@ use crate::output;
 use crate::progress::Spinner;
 use anyhow::{bail, Context, Result};
 use chrono::{DateTime, SecondsFormat, Utc};
-use ignore::gitignore::Gitignore;
+use ignore::gitignore::{Gitignore, GitignoreBuilder};
 use serde_json::json;
 use std::collections::{BTreeMap, BTreeSet};
 use std::io::IsTerminal;
@@ -277,12 +277,56 @@ pub fn rel_path(root: &Path, abs: &Path) -> Result<String> {
     Ok(parts.join("/"))
 }
 
-pub fn load_ignore(root: &Path) -> Gitignore {
-    let (gi, err) = Gitignore::new(root.join(IGNORE_FILE));
-    if let Some(e) = err {
-        output::warning(&format!("problem in {IGNORE_FILE}: {e}"));
+/// The rules in `.driveignore`; none when there is no such file. A file that cannot be read as
+/// text, or a line that is not a valid pattern, is an error and not a rule less: `push` would
+/// upload what it excludes. Rules are held in NFC, and `matches_rule` compares in NFC.
+pub fn load_ignore(root: &Path) -> Result<Gitignore> {
+    let path = root.join(IGNORE_FILE);
+    let unusable = |message: String| output::coded(output::ErrorCode::Io, message);
+    let text = match std::fs::read(&path) {
+        // UTF-16 without a byte order mark is valid UTF-8 as far as ASCII goes, but full of NULs.
+        Ok(bytes) => match String::from_utf8(bytes) {
+            Ok(text) if !text.contains('\0') => text,
+            _ => {
+                return Err(unusable(format!(
+                    "{IGNORE_FILE} is not UTF-8 text, so its rules cannot be applied; save it as UTF-8 and run again"
+                )))
+            }
+        },
+        // Nothing there (a dangling link is something), or a folder that happens to have the name.
+        Err(e)
+            if e.kind() == std::io::ErrorKind::NotFound
+                && std::fs::symlink_metadata(&path).is_err() =>
+        {
+            String::new()
+        }
+        Err(_) if path.is_dir() => String::new(),
+        Err(e) => {
+            return Err(e)
+                .with_context(|| format!("reading {IGNORE_FILE}, which decides what is synced"))
+        }
+    };
+    let mut rules = GitignoreBuilder::new(root);
+    for (i, line) in text.trim_start_matches('\u{feff}').lines().enumerate() {
+        rules.add_line(None, &nfc(line)).map_err(|e| {
+            unusable(format!(
+                "{IGNORE_FILE} line {}: {e}; correct the pattern and run again",
+                i + 1
+            ))
+        })?;
     }
-    gi
+    rules
+        .build()
+        .map_err(|e| unusable(format!("{IGNORE_FILE}: {e}")))
+}
+
+/// Whether the rules exclude `rel`, a path relative to the workspace root. Compared in NFC: macOS
+/// hands out many names decomposed, and a rule typed as `Café/` has to match those too.
+fn matches_rule(ignore: &Gitignore, rel: &Path, is_dir: bool) -> bool {
+    let composed = rel.to_str().map(nfc);
+    ignore
+        .matched_path_or_any_parents(composed.as_deref().map_or(rel, Path::new), is_dir)
+        .is_ignore()
 }
 
 fn is_ignored(root: &Path, ignore: &Gitignore, path: &Path, is_dir: bool) -> bool {
@@ -297,8 +341,9 @@ fn is_ignored(root: &Path, ignore: &Gitignore, path: &Path, is_dir: bool) -> boo
         {
             return true; // leftover from an interrupted download
         }
+        return matches_rule(ignore, rel, is_dir);
     }
-    ignore.matched_path_or_any_parents(path, is_dir).is_ignore()
+    matches_rule(ignore, path, is_dir)
 }
 
 /// Whether an explicitly selected path is excluded by `.driveignore` (or reserved).
@@ -312,7 +357,7 @@ pub fn is_excluded(root: &Path, ignore: &Gitignore, abs: &Path) -> bool {
 /// Drop remote entries the local side would never scan, so nothing can be pulled over an ignored
 /// or reserved local path, and nothing ignored is ever compared. Names are re-checked here too:
 /// the index may hold entries recorded by an older version with laxer rules.
-pub fn filter_remote(root: &Path, ignore: &Gitignore, remote: &mut BTreeMap<String, Entry>) {
+pub fn filter_remote(ignore: &Gitignore, remote: &mut BTreeMap<String, Entry>) {
     remote.retain(|rel, e| {
         if !valid_rel(rel) {
             if valid_rel(parent_of(rel)) || parent_of(rel).is_empty() {
@@ -320,10 +365,7 @@ pub fn filter_remote(root: &Path, ignore: &Gitignore, remote: &mut BTreeMap<Stri
             }
             return false;
         }
-        !is_reserved(rel)
-            && !ignore
-                .matched_path_or_any_parents(root.join(rel), e.is_dir)
-                .is_ignore()
+        !is_reserved(rel) && !matches_rule(ignore, Path::new(rel), e.is_dir)
     });
 }
 
@@ -585,8 +627,12 @@ pub fn fill_hashes(
 /// The form under which a case- and normalization-insensitive filesystem (macOS, Windows) treats
 /// two names as the same file.
 fn fold(path: &str) -> String {
+    nfc(path).to_lowercase()
+}
+
+fn nfc(text: &str) -> String {
     use unicode_normalization::UnicodeNormalization;
-    path.nfc().collect::<String>().to_lowercase()
+    text.nfc().collect()
 }
 
 /// Paths that collide with another path once case and Unicode normalization are ignored,
@@ -612,6 +658,17 @@ pub fn case_collisions(
         .filter(|p| roots.contains(p.as_str()) || ancestors(p).any(|a| roots.contains(a)))
         .cloned()
         .collect()
+}
+
+/// Whether `path` is another spelling of `rel` or of one of its parents. A run limited to `rel`
+/// loads only that subtree, so `case_collisions` cannot see such an entry; everything selected
+/// collides with it all the same, and pushing would create the folder a second time.
+pub fn is_other_spelling(path: &str, rel: &str) -> bool {
+    let depth = path.matches('/').count();
+    ancestors(rel)
+        .chain(std::iter::once(rel))
+        .nth(depth)
+        .is_some_and(|same_level| same_level != path && fold(same_level) == fold(path))
 }
 
 fn ancestors(path: &str) -> impl Iterator<Item = &str> {
@@ -756,6 +813,7 @@ pub enum Reason {
     OutsideSync,
     UnreadableFolder,
     IgnoreFileKept,
+    NameTooLong,
     // error
     Unreadable,
 }
@@ -776,6 +834,7 @@ impl Reason {
             Reason::OutsideSync => "outside_sync",
             Reason::UnreadableFolder => "unreadable_folder",
             Reason::IgnoreFileKept => "ignore_file_kept",
+            Reason::NameTooLong => "name_too_long",
             Reason::Unreadable => "unreadable",
         }
     }
@@ -880,7 +939,16 @@ pub fn plan_push(
 ) -> Plan {
     let mut plan = Plan::default();
     for (path, l) in local {
-        if collisions.contains(path) {
+        if !valid_rel(path) {
+            // Once, for the topmost; what is below it cannot be synced either.
+            if parent_of(path).is_empty() || valid_rel(parent_of(path)) {
+                plan.skips.push(Skip::new(
+                    path,
+                    Reason::NameTooLong,
+                    "name is over 255 bytes, too long to sync; not uploaded",
+                ));
+            }
+        } else if collisions.contains(path) {
             plan.conflicts
                 .push(Skip::new(path, Reason::CaseCollision, CASE_COLLISION));
         } else if l.unreadable {
@@ -1002,9 +1070,11 @@ pub fn plan_pull(
 /// names that collide on a case-insensitive filesystem (the "missing" file is the same file under
 /// another spelling); Google-native documents; anything below a path that is a folder on one side
 /// and a file on the other; anything below a local folder that could not be read (its contents
-/// are unknown, not absent); and, for the remote side, anything whose path or ancestor exists on
-/// disk under `root` without being part of the local snapshot (a symlink, a special file, or a
-/// folder `.driveignore` pruned), since such a file may well exist locally after all.
+/// are unknown, not absent); for the local side, anything whose name the remote index cannot hold
+/// (see `valid_name`), since it may well exist on Drive; and, for the remote side, anything whose
+/// path or ancestor exists on disk under `root` without being part of the local snapshot (a
+/// symlink, a special file, or a folder `.driveignore` pruned), since such a file may well exist
+/// locally after all.
 pub fn plan_deletions(
     root: &Path,
     local: &BTreeMap<String, Entry>,
@@ -1027,12 +1097,21 @@ pub fn plan_deletions(
         .filter(|(p, l)| remote.get(*p).is_some_and(|r| r.is_dir != l.is_dir))
         .map(|(p, _)| p.as_str())
         .collect();
+    // Known to the walk: in the snapshot, or a parent of the selected folder the snapshot starts at.
+    let walked = |path: &str| -> bool {
+        let below = format!("{path}/");
+        local.contains_key(path)
+            || local
+                .range(below.clone()..)
+                .next()
+                .is_some_and(|(p, _)| p.starts_with(&below))
+    };
     // Remote-only paths whose path or an ancestor exists on disk unknown to the walk.
     let unwalked_locally = |path: &str| -> bool {
         on == Side::Remote
             && ancestors(path)
                 .chain(std::iter::once(path))
-                .any(|a| !local.contains_key(a) && std::fs::symlink_metadata(root.join(a)).is_ok())
+                .any(|a| !walked(a) && std::fs::symlink_metadata(root.join(a)).is_ok())
     };
     let mut deletions = Vec::new();
     let mut skips = Vec::new();
@@ -1061,6 +1140,14 @@ pub fn plan_deletions(
                 path,
                 Reason::IgnoreFileKept,
                 "pull never removes the local .driveignore; not deleted",
+            ));
+            continue;
+        }
+        if on == Side::Local && !valid_rel(path) {
+            skips.push(Skip::new(
+                path,
+                Reason::NameTooLong,
+                "its name or a parent folder's is too long to compare with Drive (over 255 bytes); not deleted",
             ));
             continue;
         }
@@ -2763,7 +2850,7 @@ mod tests {
         let dir = tmpdir("hash");
         std::fs::write(dir.join("f.txt"), b"hello").unwrap();
         let cache = Cache::open(&dir.join("cache.db")).unwrap();
-        let ignore = load_ignore(&dir);
+        let ignore = load_ignore(&dir).unwrap();
         let mut local = local_walk(&dir, &dir, -1, &ignore).unwrap();
         local.retain(|p, _| p == "f.txt");
         let (size, mtime) = (local["f.txt"].size.unwrap(), local["f.txt"].mtime_ms);
@@ -3099,7 +3186,7 @@ mod tests {
     fn remote_snapshot_is_filtered_like_the_local_one() {
         let dir = tmpdir("filter");
         std::fs::write(dir.join(IGNORE_FILE), "*.log\nprivate/\n").unwrap();
-        let ignore = load_ignore(&dir);
+        let ignore = load_ignore(&dir).unwrap();
         let mut remote: BTreeMap<String, Entry> = [
             ".gd/credentials.json",
             ".gd/config.json",
@@ -3121,7 +3208,7 @@ mod tests {
             )
         })
         .collect();
-        filter_remote(&dir, &ignore, &mut remote);
+        filter_remote(&ignore, &mut remote);
         assert_eq!(remote.keys().cloned().collect::<Vec<_>>(), vec!["keep.txt"]);
         // And the executor refuses reserved paths regardless of what a plan says.
         assert!(guard_parents(&dir, ".gd/credentials.json").is_err());
@@ -3394,7 +3481,7 @@ mod tests {
             std::fs::write(dir.join(f), b"hi").unwrap();
         }
         std::fs::write(dir.join(IGNORE_FILE), "*.log\nnode_modules/\n").unwrap();
-        let ignore = load_ignore(&dir);
+        let ignore = load_ignore(&dir).unwrap();
         let all = local_walk(&dir, &dir, -1, &ignore).unwrap();
         assert_eq!(
             all.keys().cloned().collect::<Vec<_>>(),
@@ -3498,7 +3585,7 @@ mod tests {
             std::fs::write(&p, n.as_bytes()).unwrap();
         }
         std::fs::write(dir.join(IGNORE_FILE), "my logs/\n").unwrap();
-        let ignore = load_ignore(&dir);
+        let ignore = load_ignore(&dir).unwrap();
         let local = local_walk(&dir, &dir, -1, &ignore).unwrap();
         for n in &names {
             assert!(local.contains_key(*n), "missing {n}");
@@ -3759,7 +3846,7 @@ mod tests {
         std::fs::set_permissions(dir.join("locked"), std::fs::Permissions::from_mode(0o000))
             .unwrap();
         let readable = std::fs::read_dir(dir.join("locked")).is_ok(); // true when running as root
-        let ignore = load_ignore(&dir);
+        let ignore = load_ignore(&dir).unwrap();
         let walk = local_walk(&dir, &dir, -1, &ignore);
         std::fs::set_permissions(dir.join("locked"), std::fs::Permissions::from_mode(0o755))
             .unwrap();
@@ -3960,6 +4047,170 @@ mod tests {
         let (pull, skips) = plan_deletions(&no_root, &local, &remote, &none(), Side::Local);
         assert!(!pull.iter().any(|d| d.path().starts_with("mixed")));
         assert!(skips.iter().any(|s| s.path == "mixed/deep.txt"));
+    }
+
+    #[test]
+    fn local_deletions_skip_names_the_remote_index_cannot_hold() {
+        // 94 characters, 274 bytes: a legal name on macOS and Windows, which count UTF-16 units.
+        // The Drive copy is filtered out of the index, so the local one only looks "local only".
+        let root = PathBuf::from("/nonexistent/dsync-plan-test");
+        let long = format!("{}.txt", "\u{5831}\u{544a}\u{66f8}".repeat(30));
+        let below = format!("{}/a.txt", "\u{e9}".repeat(150));
+        let mut remote: BTreeMap<_, _> = [(long.clone(), remote_entry("L", false, 3))].into();
+        filter_remote(&Gitignore::empty(), &mut remote);
+        assert!(remote.is_empty());
+        let local: BTreeMap<_, _> = [
+            (long.clone(), sized(1, 3)),
+            (below.clone(), sized(1, 3)),
+            ("gone.txt".to_string(), sized(1, 3)),
+        ]
+        .into();
+        let (pull, skips) = plan_deletions(&root, &local, &remote, &none(), Side::Local);
+        assert_eq!(
+            pull.iter().map(Delete::path).collect::<Vec<_>>(),
+            ["gone.txt"]
+        );
+        assert!(skips.iter().all(|s| s.reason == Reason::NameTooLong));
+        assert_eq!(
+            skips
+                .iter()
+                .map(|s| s.path.clone())
+                .collect::<BTreeSet<_>>(),
+            BTreeSet::from([long.clone(), below])
+        );
+
+        // Push leaves them alone as well. Uploading worked once; from then on the index could not
+        // hold the copy, so every later push tried again, failed, and gave up on its deletions.
+        let folder = "\u{e9}".repeat(150);
+        let local: BTreeMap<_, _> = [
+            (long.clone(), sized(1, 3)),
+            (folder.clone(), e(1, None, true)),
+            (format!("{folder}/a.txt"), sized(1, 3)),
+            ("ok.txt".to_string(), sized(1, 3)),
+        ]
+        .into();
+        let plan = plan_push(&local, &BTreeMap::new(), false, &none());
+        assert!(matches!(&plan.actions[..], [Action::Upload { path, .. }] if path == "ok.txt"));
+        assert!(plan.skips.iter().all(|s| s.reason == Reason::NameTooLong));
+        assert_eq!(
+            plan.skips
+                .iter()
+                .map(|s| s.path.clone())
+                .collect::<BTreeSet<_>>(),
+            BTreeSet::from([long, folder])
+        );
+    }
+
+    #[test]
+    fn deletions_below_a_selected_folder_ignore_its_own_parents() {
+        // `push --delete a/b`: the snapshot starts at a/b, so `a` is on disk but not in it. That
+        // used to look like something outside the sync, and nothing was ever deleted.
+        let root = tmpdir("scopeddelete");
+        std::fs::create_dir_all(root.join("a/b")).unwrap();
+        let local: BTreeMap<_, _> = [("a/b".to_string(), e(1, None, true))].into();
+        let remote: BTreeMap<_, _> = [
+            ("a/b".to_string(), remote_entry("B", true, 0)),
+            ("a/b/gone.txt".to_string(), remote_entry("G", false, 3)),
+            ("a/b/kept/x.txt".to_string(), remote_entry("X", false, 3)),
+        ]
+        .into();
+        std::fs::create_dir_all(root.join("a/b/kept")).unwrap(); // on disk, pruned from the walk
+        let (push, skips) = plan_deletions(&root, &local, &remote, &none(), Side::Remote);
+        assert_eq!(
+            push.iter().map(Delete::path).collect::<Vec<_>>(),
+            ["a/b/gone.txt"]
+        );
+        assert_eq!(skips.len(), 1);
+        assert!(skips[0].path == "a/b/kept/x.txt" && skips[0].reason == Reason::OutsideSync);
+        std::fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
+    fn a_scoped_run_recognizes_other_spellings_of_its_path() {
+        for (path, rel, other) in [
+            ("docs", "Docs", true),
+            ("docs", "Docs/sub", true),
+            ("docs/Sub", "Docs/sub", true),
+            ("Docs/SUB", "Docs/sub", true),
+            ("Cafe\u{301}", "Caf\u{e9}", true),
+            ("Docs", "Docs", false),
+            ("Docs", "Docs/sub", false),
+            ("docs/other", "Docs/sub", false),
+            ("Docs/sub/x", "Docs/sub", false),
+            ("docs", "", false),
+        ] {
+            assert_eq!(is_other_spelling(path, rel), other, "{path:?} vs {rel:?}");
+        }
+    }
+
+    #[test]
+    fn ignore_rules_match_names_in_either_unicode_form() {
+        let dir = tmpdir("ignorenfc");
+        let (composed, decomposed) = ("Caf\u{e9}", "Cafe\u{301}");
+        for (rule, name) in [(composed, decomposed), (decomposed, composed)] {
+            std::fs::write(dir.join(IGNORE_FILE), format!("{rule}/\n!{rule}/keep/\n")).unwrap();
+            let ignore = load_ignore(&dir).unwrap();
+            assert!(is_ignored(&dir, &ignore, &dir.join(name), true));
+            assert!(is_ignored(&dir, &ignore, &dir.join(name).join("x"), false));
+            let mut remote: BTreeMap<_, _> = [
+                (name.to_string(), remote_entry("C", true, 0)),
+                (format!("{name}/x"), remote_entry("X", false, 1)),
+                ("Cafe".to_string(), remote_entry("P", true, 0)),
+            ]
+            .into();
+            filter_remote(&ignore, &mut remote);
+            assert_eq!(remote.keys().collect::<Vec<_>>(), ["Cafe"]);
+        }
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn an_ignore_file_that_cannot_be_read_as_text_is_an_error() {
+        let dir = tmpdir("ignoretext");
+        let file = dir.join(IGNORE_FILE);
+        let ignored = |name: &str| is_excluded(&dir, &load_ignore(&dir).unwrap(), &dir.join(name));
+        assert!(!ignored("secret.key")); // no file: no rules
+        std::fs::write(&file, "# caf\u{e9}\nsecret.key\n").unwrap();
+        assert!(ignored("secret.key"));
+        std::fs::write(&file, b"\xef\xbb\xbfsecret.key\n").unwrap(); // UTF-8 with a BOM
+        assert!(ignored("secret.key"));
+
+        let utf16: Vec<u8> = "secret.key\r\n"
+            .encode_utf16()
+            .flat_map(u16::to_le_bytes)
+            .collect();
+        let with_bom = [b"\xff\xfe".to_vec(), utf16.clone()].concat(); // PowerShell's `>`
+        let latin1 = b"# caf\xe9\nsecret.key\n".to_vec();
+        for bytes in [with_bom, utf16, latin1] {
+            std::fs::write(&file, &bytes).unwrap();
+            let e = load_ignore(&dir).unwrap_err();
+            assert!(e.to_string().contains("not UTF-8"), "{e}");
+            assert_eq!(output::code_of(&e).0, output::ErrorCode::Io);
+        }
+
+        // One pattern that does not parse is an error too, not a rule less.
+        std::fs::write(&file, "# keys\n*.{key,pem\n").unwrap();
+        let e = load_ignore(&dir).unwrap_err();
+        assert!(e.to_string().contains("line 2"), "{e}");
+        assert_eq!(output::code_of(&e).0, output::ErrorCode::Io);
+
+        std::fs::remove_file(&file).unwrap();
+        std::fs::create_dir(&file).unwrap(); // a folder of that name holds no rules
+        assert!(!ignored("secret.key"));
+        std::fs::remove_dir(&file).unwrap();
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            std::os::unix::fs::symlink(dir.join("missing"), &file).unwrap();
+            assert!(load_ignore(&dir).is_err());
+            std::fs::remove_file(&file).unwrap();
+            std::fs::write(&file, b"secret.key\n").unwrap();
+            std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o000)).unwrap();
+            if std::fs::read(&file).is_err() {
+                assert!(load_ignore(&dir).is_err()); // not when running as root
+            }
+        }
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[cfg(unix)]
