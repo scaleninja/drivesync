@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<!-- dsync talks to the Drive API over HTTPS. -->
+	<key>com.apple.security.network.client</key>
+	<true/>
+	<!-- dsync init listens on 127.0.0.1:<random port> for Google's OAuth redirect. -->
+	<key>com.apple.security.network.server</key>
+	<true/>
+	<!-- The sync folder and client_secret.json are chosen in NSOpenPanel. -->
+	<key>com.apple.security.files.user-selected.read-write</key>
+	<true/>
+	<!-- Registered folders stay reachable across launches through security-scoped bookmarks. -->
+	<key>com.apple.security.files.bookmarks.app-scope</key>
+	<true/>
+</dict>
+</plist>

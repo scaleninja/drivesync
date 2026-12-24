@@ -6,6 +6,8 @@ modelled on [odeke-em/drive](https://github.com/odeke-em/drive).
 
 - Home: <https://scaleninja.com/drivesync/>
 - Source: <https://github.com/scaleninja/drivesync>
+- Prefer a window to a terminal? DriveSync for macOS, a menu bar app built on `dsync`, is in
+  [`macos/`](macos/README.md)
 - License: [MIT](LICENSE); the crates linked into the binaries keep their own, reproduced in
   [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)
 
