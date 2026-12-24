@@ -92,7 +92,7 @@ enum Cmd {
         #[arg(long, env = "GOOGLE_CLIENT_ID")]
         client_id: Option<String>,
         /// OAuth client secret (or env GOOGLE_CLIENT_SECRET)
-        #[arg(long, env = "GOOGLE_CLIENT_SECRET")]
+        #[arg(long, env = "GOOGLE_CLIENT_SECRET", hide_env_values = true)]
         client_secret: Option<String>,
         /// Path to a client_secret.json downloaded from Google Cloud Console
         #[arg(long, conflicts_with_all = ["client_id", "client_secret"])]

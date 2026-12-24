@@ -78,6 +78,18 @@ fn version_in_both_modes_and_flag_positions() {
 }
 
 #[test]
+fn help_never_prints_the_client_secret() {
+    let out = Command::new(env!("CARGO_BIN_EXE_dsync"))
+        .args(["init", "--help"])
+        .env("GOOGLE_CLIENT_SECRET", "GOCSPX-not-for-the-terminal")
+        .output()
+        .expect("run dsync");
+    let help = String::from_utf8_lossy(&out.stdout);
+    assert!(help.contains("GOOGLE_CLIENT_SECRET"), "{help}");
+    assert!(!help.contains("GOCSPX"), "{help}");
+}
+
+#[test]
 fn errors_carry_stable_codes_in_both_modes() {
     let d = dir("codes", false);
     let text = dsync(&d, &["diff"]);
